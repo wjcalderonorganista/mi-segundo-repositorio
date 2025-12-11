@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban mensajería</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     
+    <img src="logo pagina.png" alt="logo urban" class="logo">
+
+    <!-- HEADER -->
+    <header class="header-fondo">
+        <h1>Urban</h1>
+        <nav>
+            <a href="#servicios">Servicios</a>
+            <a href="#solicita-servicios">Solicitar servicios</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h2>Mensajería Urbana al Instante</h2>
+            <p>Rapidez, Seguridad y Puntualidad en toda la ciudad</p>
+            <button onclick="location.href='#solicita-servicios'">Solicitar Servicio</button>
+        </div>
+    </section>
+
+    <!-- INTRO -->
+    <section class="intro fade-in">
+        <h1>Mensajería Urbana al Instante</h1>
+        <p>URBAN es una empresa de mensajería en moto especializada en entregas rápidas, seguras y eficientes dentro de la ciudad. Ofrecemos soluciones logísticas ágiles con personal capacitado, puntualidad garantizada y atención personalizada.</p>
+    </section>
+
+    <main>
+
+        <!-- SERVICIOS -->
+        <section id="servicios">
+            <h2>¿Por qué elegirnos?</h2>
+            <ul>
+                <li>Entrega rápida y confiable</li>
+                <li>Atención personalizada y soporte eficiente</li>
+                <li>Tarifas competitivas y transparentes</li>
+                <li>Seguridad y seguimiento en cada envío</li>
+            </ul>
+
+            <h2>Nuestros servicios</h2>
+            <ul>
+                <li>Entrega de documentos</li>
+                <li>Entrega de paquetes pequeños</li>
+                <li>Entrega de paquetes medianos</li>
+                <li>Entrega de paquetes grandes</li>
+            </ul>
+        </section>
+
+        <!-- TARIFAS -->
+        <section class="tarifas-section">
+            <h2>Calcula tu Tarifa de Envío</h2>
+
+            <div class="tarifa-card">
+                
+                <!-- FORMULARIO DE TARIFAS -->
+                <form id="form-tarifas">
+
+                    <div class="input-group">
+                        <label for="servicio-tarifa">Tipo de Servicio</label>
+                        <select id="servicio-tarifa" required>
+                            <option value="">Selecciona...</option>
+                            <option value="express">Express</option>
+                            <option value="estandar">Estándar</option>
+                            <option value="programado">Programado</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="peso">Peso del paquete</label>
+                        <select id="peso" required>
+                            <option value="">Selecciona...</option>
+                            <option value="1">Hasta 1 kg</option>
+                            <option value="5">1 a 5 kg</option>
+                            <option value="10">5 a 10 kg</option>
+                            <option value="20">Más de 10 kg</option>
+                            <option value="30">Más de 20 kg</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="distancia">Distancia (km)</label>
+                        <input type="number" id="distancia" min="1" placeholder="Ej: 5" required>
+                    </div>
+
+                    <button type="submit" class="btn-calcular">Calcular Tarifa</button>
+
+                </form>
+
+                <!-- TARJETA DE RESULTADO -->
+                <div id="card-tarifa" class="card-tarifa oculto">
+                    <h2>Resultado del cálculo</h2>
+                    <p id="resultadoTexto"></p>
+                </div>
+
+                <a id="whatsapplink" class="whatsapp-envio" target="_blank" style="display:none;">
+                    Enviar cotización por WhatsApp
+                </a>
+
+            </div>  
+        </section>
+
+        <!-- SOLICITAR SERVICIO -->
+        <section id="solicita-servicios">
+            <h2>Solicita tu servicio de mensajería</h2>
+
+            <form action="#" method="post">
+                
+                <div>
+                    <label for="nombre">Nombre completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Nombre">
+                </div>
+
+                <div>
+                    <label for="telefono">Teléfono</label>
+                    <input type="text" id="telefono" name="telefono" placeholder="Teléfono">
+                </div>
+
+                <div>
+                    <label for="tipo-servicio">Tipo de servicio</label>
+                    <select id="tipo-servicio" name="tipo-servicio">
+                        <option value="documentos">Entrega de documentos</option>
+                        <option value="paquetes-pequeños">Paquetes pequeños</option>
+                        <option value="paquetes-medianos">Paquetes medianos</option>
+                        <option value="paquetes-grandes">Paquetes grandes</option>    
+                    </select>
+                </div>
+
+                <div>
+                    <label for="direccion-recogida">Dirección de recogida</label>
+                    <input type="text" id="direccion-recogida" name="direccion-recogida" placeholder="Dirección de recogida">
+                </div>
+
+                <div>
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha" name="fecha">
+                </div>
+
+                <div>
+                    <label for="hora">Hora</label>
+                    <input type="time" id="hora" name="hora">
+                </div>
+
+                <div>
+                    <label for="direccion-entrega">Dirección de entrega</label>
+                    <input type="text" id="direccion-entrega" name="direccion-entrega" placeholder="Dirección de entrega">
+                </div>
+
+                <div>
+                    <label for="detalles">Detalles adicionales</label>
+                    <textarea id="detalles" name="detalles" rows="4" placeholder="Indicaciones especiales, contenido del paquete, etc."></textarea>
+                </div>
+
+                <div>
+                    <button type="submit">Enviar solicitud</button>
+                </div>
+
+            </form>
+        </section>
+
+    </main>
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="http://wa.me/573144206612" class="whatsapp-button" target="_blank">
+        <img src="button de whastapp.png" alt="whatsapp">
+    </a>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 URBAN mensajería. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- SCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
